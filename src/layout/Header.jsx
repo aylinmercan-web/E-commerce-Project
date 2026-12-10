@@ -49,10 +49,12 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-4 text-blue-500">
-          <a href="/login" className="hidden md:flex items-center gap-1 text-blue-500 text-sm font-medium">
+          <span className="hidden md:flex items-center gap-1 text-blue-500 text-sm font-medium">
             <User size={16} />
-            Login / Register
-          </a>
+            <a href="/login">Login</a>
+            /
+            <Link to="/signup">Register</Link>
+          </span>
           <Search size={20} />
           <span className="relative flex">
             <ShoppingCart size={20} />
