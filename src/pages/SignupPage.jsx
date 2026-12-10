@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { useForm, useWatch } from 'react-hook-form'
 import { useHistory } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { Loader2 } from 'lucide-react'
 import api from '../api/axiosInstance'
+import { fetchRoles } from '../store/actions/clientActions'
 
 const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
 const phonePattern = /^(\+90|0)?5\d{9}$/
@@ -20,7 +22,8 @@ function ErrorText({ error }) {
 
 function SignupPage() {
   const history = useHistory()
-  const [roles, setRoles] = useState([])
+  const dispatch = useDispatch()
+  const roles = useSelector((state) => state.client.roles)
   const [serverError, setServerError] = useState('')
 
   const {
@@ -33,11 +36,8 @@ function SignupPage() {
   } = useForm({ mode: 'onBlur', shouldUnregister: true })
 
   useEffect(() => {
-    api
-      .get('/roles')
-      .then((res) => setRoles(res.data))
-      .catch(() => setServerError('Roles could not be loaded. Please refresh the page.'))
-  }, [])
+    dispatch(fetchRoles()).catch(() => setServerError('Roles could not be loaded. Please refresh the page.'))
+  }, [dispatch])
 
   useEffect(() => {
     const customer = roles.find((role) => role.code === 'customer')
