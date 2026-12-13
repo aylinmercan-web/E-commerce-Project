@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import { Phone, Mail, User, Search, ShoppingCart, Heart, ChevronDown, Menu } from 'lucide-react'
+import Gravatar from '../components/Gravatar'
 function Header() {
+  const user = useSelector((state) => state.client.user)
+
   return (
     <header className="flex flex-col w-full">
       {/* Top bar */}
@@ -49,12 +53,19 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-4 text-blue-500">
-          <span className="hidden md:flex items-center gap-1 text-blue-500 text-sm font-medium">
-            <User size={16} />
-            <a href="/login">Login</a>
-            /
-            <Link to="/signup">Register</Link>
-          </span>
+          {user.email ? (
+            <span className="flex items-center gap-2 text-slate-700 text-sm font-medium">
+              <Gravatar email={user.email} size={28} />
+              <span className="hidden md:inline">{user.name}</span>
+            </span>
+          ) : (
+            <span className="hidden md:flex items-center gap-1 text-blue-500 text-sm font-medium">
+              <User size={16} />
+              <Link to="/login">Login</Link>
+              /
+              <Link to="/signup">Register</Link>
+            </span>
+          )}
           <Search size={20} />
           <span className="relative flex">
             <ShoppingCart size={20} />

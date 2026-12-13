@@ -15,3 +15,12 @@ export const fetchRoles = () => (dispatch, getState) => {
 
   return api.get('/roles').then((res) => dispatch(setRoles(res.data)))
 }
+
+export const loginUser = (credentials, rememberMe) => (dispatch) =>
+  api.post('/login', credentials).then((res) => {
+    const { token, ...user } = res.data
+    api.defaults.headers.common.Authorization = token
+    if (rememberMe) localStorage.setItem('token', token)
+    dispatch(setUser(user))
+    return user
+  })

@@ -9,6 +9,7 @@ import ContactPage from './pages/ContactPage'
 import TeamPage from './pages/TeamPage'
 import AboutUsPage from './pages/AboutUsPage'
 import SignupPage from './pages/SignupPage'
+import LoginPage from './pages/LoginPage'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 
@@ -25,6 +26,7 @@ function App() {
           <Route exact path="/team" component={TeamPage} />
           <Route exact path="/about" component={AboutUsPage} />
           <Route exact path="/signup" component={SignupPage} />
+          <Route exact path="/login" component={LoginPage} />
         </Switch>
       </PageContent>
       <Footer />
