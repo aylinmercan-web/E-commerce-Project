@@ -24,3 +24,25 @@ export const loginUser = (credentials, rememberMe) => (dispatch) =>
     dispatch(setUser(user))
     return user
   })
+
+export const verifyToken = () => (dispatch) => {
+  const token = localStorage.getItem('token')
+  if (!token) return Promise.resolve()
+
+  api.defaults.headers.common.Authorization = token
+
+  return api
+    .get('/verify')
+    .then((res) => {
+      const { token: newToken, ...user } = res.data
+      if (newToken) {
+        localStorage.setItem('token', newToken)
+        api.defaults.headers.common.Authorization = newToken
+      }
+      dispatch(setUser(user))
+    })
+    .catch(() => {
+      localStorage.removeItem('token')
+      delete api.defaults.headers.common.Authorization
+    })
+}

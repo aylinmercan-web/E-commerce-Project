@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
 import { Switch, Route } from 'react-router-dom'
 import Header from './layout/Header'
 import Footer from './layout/Footer'
@@ -12,8 +14,15 @@ import SignupPage from './pages/SignupPage'
 import LoginPage from './pages/LoginPage'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import { verifyToken } from './store/actions/clientActions'
 
 function App() {
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(verifyToken())
+  }, [dispatch])
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
