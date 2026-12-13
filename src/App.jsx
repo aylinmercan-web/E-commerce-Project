@@ -15,12 +15,14 @@ import LoginPage from './pages/LoginPage'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { verifyToken } from './store/actions/clientActions'
+import { fetchCategories } from './store/actions/productActions'
 
 function App() {
   const dispatch = useDispatch()
 
   useEffect(() => {
     dispatch(verifyToken())
+    dispatch(fetchCategories())
   }, [dispatch])
 
   return (
@@ -30,6 +32,7 @@ function App() {
         <Switch>
           <Route exact path="/" component={HomePage} />
           <Route exact path="/shop" component={ShopPage} />
+          <Route exact path="/shop/:gender/:categoryName/:categoryId" component={ShopPage} />
           <Route exact path="/product/:id" component={ProductDetailPage} />
           <Route exact path="/contact" component={ContactPage} />
           <Route exact path="/team" component={TeamPage} />

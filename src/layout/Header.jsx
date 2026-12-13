@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { Phone, Mail, User, Search, ShoppingCart, Heart, ChevronDown, Menu } from 'lucide-react'
+import { Phone, Mail, User, Search, ShoppingCart, Heart, Menu } from 'lucide-react'
 import Gravatar from '../components/Gravatar'
+import ShopMenu from '../components/ShopMenu'
 function Header() {
   const user = useSelector((state) => state.client.user)
 
@@ -41,10 +42,7 @@ function Header() {
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
           <Link to="/">Home</Link>
-          <span className="flex items-center gap-1">
-            <Link to="/shop">Shop</Link>
-            <ChevronDown size={14} />
-          </span>
+          <ShopMenu />
           <Link to="/about">About</Link>
           <a href="/blog">Blog</a>
           <Link to="/contact">Contact</Link>
