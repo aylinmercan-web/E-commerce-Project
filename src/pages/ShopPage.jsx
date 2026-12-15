@@ -1,40 +1,23 @@
-import { LayoutGrid, List } from 'lucide-react'
+import { useEffect } from 'react'
+import { LayoutGrid, List, Loader2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { categoryPath } from '../utils/category'
+import { fetchProducts } from '../store/actions/productActions'
 import ProductCard from '../components/ProductCard'
 import brandStrip from '../assets/brand-strip.png'
-import shopProduct1 from '../assets/shop-product-1.jpg'
-import shopProduct2 from '../assets/shop-product-2.jpg'
-import shopProduct3 from '../assets/shop-product-3.jpg'
-import shopProduct4 from '../assets/shop-product-4.jpg'
-import shopProduct5 from '../assets/shop-product-5.jpg'
-import shopProduct6 from '../assets/shop-product-6.jpg'
-import shopProduct7 from '../assets/shop-product-7.jpg'
-import shopProduct8 from '../assets/shop-product-8.jpg'
-import shopProduct9 from '../assets/shop-product-9.jpg'
-import shopProduct10 from '../assets/shop-product-10.jpg'
-import shopProduct11 from '../assets/shop-product-11.jpg'
-import shopProduct12 from '../assets/shop-product-12.jpg'
-
-const shopProducts = [
-  { id: 1, image: shopProduct1, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 2, image: shopProduct2, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 3, image: shopProduct3, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 4, image: shopProduct4, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 5, image: shopProduct5, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 6, image: shopProduct6, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 7, image: shopProduct7, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 8, image: shopProduct8, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 9, image: shopProduct9, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 10, image: shopProduct10, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 11, image: shopProduct11, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-  { id: 12, image: shopProduct12, title: 'Graphic Design', subtitle: 'English Department', oldPrice: 16.48, newPrice: 6.48 },
-]
 
 function ShopPage() {
+  const dispatch = useDispatch()
   const categories = useSelector((state) => state.product.categories)
+  const productList = useSelector((state) => state.product.productList)
+  const total = useSelector((state) => state.product.total)
+  const fetchState = useSelector((state) => state.product.fetchState)
   const topCategories = [...categories].sort((a, b) => b.rating - a.rating).slice(0, 5)
+
+  useEffect(() => {
+    dispatch(fetchProducts())
+  }, [dispatch])
 
   return (
     <div className="flex flex-col w-full">
@@ -67,7 +50,7 @@ function ShopPage() {
 
       {/* Toolbar */}
       <section className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-gray-100">
-        <span className="text-sm text-gray-500">Showing all {shopProducts.length} results</span>
+        <span className="text-sm text-gray-500">Showing all {total} results</span>
         <div className="flex items-center gap-4">
           <span className="text-sm text-gray-500 hidden sm:inline">Views:</span>
           <div className="flex items-center gap-2 text-gray-400">
@@ -92,13 +75,32 @@ function ShopPage() {
 
       {/* Product grid - 2 cols mobile, 4 cols desktop (3 rows of 4) */}
       <section className="flex flex-col items-center gap-8 px-6 py-10 md:py-16">
-        <div className="flex flex-wrap justify-center w-full">
-          {shopProducts.map((product) => (
-            <div key={product.id} className="w-1/2 md:w-1/4 px-3 mb-6">
-              <ProductCard {...product} />
-            </div>
-          ))}
-        </div>
+        {fetchState === 'FETCHING' && (
+          <div className="flex flex-col items-center justify-center gap-3 py-20 text-gray-500">
+            <Loader2 size={40} className="animate-spin text-sky-500" />
+            <span className="text-sm">Ürünler yükleniyor...</span>
+          </div>
+        )}
+
+        {fetchState === 'FAILED' && (
+          <p className="py-20 text-sm text-red-500">Ürünler yüklenemedi. Lütfen sayfayı yenileyin.</p>
+        )}
+
+        {fetchState === 'FETCHED' && (
+          <div className="flex flex-wrap justify-center w-full">
+            {productList.map((product) => (
+              <div key={product.id} className="w-1/2 md:w-1/4 px-3 mb-6">
+                <ProductCard
+                  id={product.id}
+                  image={product.images[0]?.url}
+                  title={product.name}
+                  subtitle={product.description}
+                  newPrice={product.price}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Pagination */}
         <div className="flex items-center gap-2 text-sm">
