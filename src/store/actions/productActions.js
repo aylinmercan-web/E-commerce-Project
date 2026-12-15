@@ -21,3 +21,18 @@ export const fetchCategories = () => (dispatch, getState) => {
 
   return api.get('/categories').then((res) => dispatch(setCategories(res.data)))
 }
+
+export const fetchProducts = () => (dispatch) => {
+  dispatch(setFetchState('FETCHING'))
+
+  return api
+    .get('/products')
+    .then((res) => {
+      dispatch(setProductList(res.data.products))
+      dispatch(setTotal(res.data.total))
+      dispatch(setFetchState('FETCHED'))
+    })
+    .catch(() => {
+      dispatch(setFetchState('FAILED'))
+    })
+}
